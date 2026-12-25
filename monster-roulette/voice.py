@@ -1,11 +1,11 @@
 # Platzhalterstimme: eine Datei + timeline.json mit Zeile/Wort-Zeiten. Mit argv[1]=audio wird stattdessen eine fertige Aufnahme ausgerichtet.
-import json,sys,re,difflib,wave,io,numpy as np,soundfile as sf,librosa
+import os,json,sys,re,difflib,wave,io,numpy as np,soundfile as sf,librosa
 from faster_whisper import WhisperModel
 L=[" ".join(x) for x in json.load(open("script.json"))]
 if len(sys.argv)>1: y,sr=librosa.load(sys.argv[1],sr=24000)
 else:
     from piper import PiperVoice,SynthesisConfig
-    v=PiperVoice.load("../piper/de_DE-thorsten-high.onnx");sr=v.config.sample_rate;P=[np.zeros(int(.4*sr))]
+    v=PiperVoice.load(os.environ.get("PIPER","../piper")+"/de_DE-thorsten-high.onnx");sr=v.config.sample_rate;P=[np.zeros(int(.4*sr))]
     for i,l in enumerate(L):
         for c in v.synthesize(l,SynthesisConfig(length_scale=.88)):
             a=c.audio_float_array; a,_=librosa.effects.trim(a,top_db=38); P+=[a,np.zeros(int(.13*sr))]
