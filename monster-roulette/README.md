@@ -5,4 +5,4 @@ Animiertes 9:16-Video (Three.js + Canvas, gerendert mit Playwright und ffmpeg).
 - `main.js` Szenen, `chars.js` Figuren, `audio.py` Geräusche und Mischung
 - `full.sh` rendert alles (vorher `npm install` und `python3 -m http.server 8123`)
 
-Die Stimme im Entwurf ist ein Platzhalter (Piper, de_DE-thorsten-high; Modell nicht im Repo, Pfad in `voice.py`).
+Stimme im fertigen Video: `marc.mp3` (ElevenLabs "Marc - Pleasant and Interesting"). Ohne Aufnahme nutzt `voice.py` Piper als Platzhalter (Modell nicht im Repo).

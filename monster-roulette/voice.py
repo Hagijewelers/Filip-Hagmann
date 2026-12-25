@@ -32,6 +32,17 @@ while i<len(T):
     i=j
 out=[{"text":l,"words":[]} for l in L]
 for (i,w),t in zip(S,T): out[i]["words"].append([w,round(float(t[0]),3),round(float(t[1]),3)])
+if len(sys.argv)>1:
+    for i,need in((0,1.3),(1,.8)):
+        e,b=out[i]["words"][-1][2],out[i+1]["words"][0][1]
+        d=need-(b-e)
+        if d>0:
+            lo,hi=int(e*sr),max(int(b*sr),int(e*sr)+1);h=int(.02*sr)
+            q=[np.abs(y[k:k+h]).mean() for k in range(lo,hi,h)];c=lo+int(np.argmin(q))*h
+            y=np.concatenate([y[:c],np.zeros(int(d*sr),dtype=y.dtype),y[c:]])
+            for o in out[i+1:]:
+                for w in o["words"]: w[1]=round(w[1]+d,3);w[2]=round(w[2]+d,3)
+    sf.write("voice.wav",y,sr)
 json.dump({"dur":len(y)/sr,"lines":out},open("timeline.json","w"),ensure_ascii=False)
 print("words matched",hit,len(S),"dur",len(y)/sr)
 for o in out: print(round(o["words"][0][1],2),o["text"][:50])
