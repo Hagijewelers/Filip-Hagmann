@@ -32,8 +32,9 @@ while i<len(T):
     i=j
 out=[{"text":l,"words":[]} for l in L]
 for (i,w),t in zip(S,T): out[i]["words"].append([w,round(float(t[0]),3),round(float(t[1]),3)])
-if len(sys.argv)>1:
-    for i,need in((0,1.3),(1,.8)):
+PZ=json.load(open("pauses.json")) if os.path.exists("pauses.json") else {"0":1.3,"1":.8}
+if len(sys.argv)>1 or os.path.exists("pauses.json"):
+    for i,need in sorted((int(k),v) for k,v in PZ.items()):
         e,b=out[i]["words"][-1][2],out[i+1]["words"][0][1]
         d=need-(b-e)
         if d>0:
