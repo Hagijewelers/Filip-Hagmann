@@ -11,4 +11,4 @@ Stimme im fertigen Video: `marc.mp3` (ElevenLabs "Marc - Pleasant and Interestin
 Liegt in `krampus/` und nutzt `chars.js`, `voice.py` und `render.cjs` aus diesem Ordner. Stimme: `cd krampus && python ../voice.py aufnahme.mp3`, dann `bash full.sh`.
 
 ## Folge 3: El Silbón
-Liegt in `silbon/`, gleicher Ablauf wie bei Krampus. Neue Figuren stehen in `figs.js`, `pauses.json` legt die Pausen nach einzelnen Zeilen fest (Platz für das Pfeifen). Stand: Entwurf mit Platzhalterstimme.
+Liegt in `silbon/`, gleicher Ablauf wie bei Krampus. Neue Figuren stehen in `figs.js`, `pauses.json` legt die Pausen nach einzelnen Zeilen fest (Platz für das Pfeifen). Fertiges Video: `silbon-final.mp4`, Stimme: `marc.mp3`. In `timeline.json` wurde eine Wortzeit von Hand korrigiert (Zeile 5/6).

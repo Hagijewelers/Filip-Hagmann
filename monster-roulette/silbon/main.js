@@ -111,7 +111,7 @@ const SH=[
  [24,0,[1.35,1.4,1.5],[.7,.85,-1.2],[1.2,1.35,1.0],[.72,.87,-1.2],{noc:1,lamp:1,p:t=>[['opa',1.0,0,-1.35,{t,mood:'happy',arms:'hug'}],['mateo',.62,0,-1.12,{t,mood:'happy',arms:'hug'}],['du',.05,0,-1.55,{t,mood:'happy'}],['dog',1.12,0,-.75,{t}]]}],
  [25,0,[1.2,1.4,1.5],[1.15,1.1,-.9],[1.2,1.36,.75],[1.15,1.16,-.9],{noc:1,lamp:t=>lerp(.8,.35,ease((t-lt(25))/2.5)),fear:.8,p:t=>[['du',1.15,0,-.9,{t,mood:t>lt(25,2)?'scared':'neutral',look:[t>lt(25,5)?-.9:0,0]}]]}],
  [26,0,[1.25,1.38,1.25],[1.3,1.2,-.9],[1.3,1.42,.95],[1.36,1.38,-.9],{noc:1,lamp:t=>.16,fear:1.3,fl:1.6,fp:[.6,1.8,.4],p:t=>[['du',1.02,0,-.9,{t,mood:'cry',look:[.9*Math.sin(t*2.2),0]}],['silbon',1.52,lerp(-1.9,.02,ease((t-lt(26)-.3)/(le(26)-lt(26)+1.2))),-1.75,{t,whistle:1,eye:1,dim:.28},1]]}],
- [27,0,[1.3,1.45,1.0],[1.35,1.45,-.9],[1.38,1.5,-.02],[1.4,1.5,-.9],{noc:1,lamp:0,fear:2,red:1,fl:4.5,fp:[.7,1.0,.2],p:t=>{const g=ease((t-lt(27,-1)+.05)/.16);return[['face',1.4,.72+(g>.9?Math.sin(t*61)*.012:0),-.9,{t,tilt:-.12+(g>.9?Math.sin(t*47)*.03:0),grin:g,whistle:1-g,eye:1,dim:.6},1.05+.1*g]];}}],
+ [27,0,[1.3,1.45,1.0],[1.35,1.45,-.9],[1.38,1.5,-.02],[1.4,1.5,-.9],{noc:1,lamp:0,fear:2,red:1,fl:4.5,fp:[.7,1.0,.2],p:t=>{const g=ease((t-(le(27)+.06)+.05)/.16);return[['face',1.4,.72+(g>.9?Math.sin(t*61)*.012:0),-.9,{t,tilt:-.12+(g>.9?Math.sin(t*47)*.03:0),grin:g,whistle:1-g,eye:1,dim:.6},1.05+.1*g]];}}],
 ];
 function grip(t){let v=0;for(const i of[5,6,7]){const a=lt(15,i);if(t>a-.5&&t<a+.45)v=Math.max(v,ease((t-a+.5)/.45)*(1-ease((t-a-.12)/.32)));}return v;}
 SH.forEach(s=>{const a=s[0],t0=lt(a)-.06,t1=a+1<Ls.length?lt(a+1)-.06:END;s.t0=t0+(t1-t0)*s[1];});SH.forEach((s,i)=>s.t1=i+1<SH.length?SH[i+1].t0:END);const T0=SH[0].t0;
@@ -134,7 +134,7 @@ function scene(t){let s=SH[0];for(const q of SH)if(t>=q.t0)s=q;const o=s[6],u=(t
  if(o.red){c.fillStyle=`rgba(140,0,10,${.12+.07*Math.sin(t*7)})`;c.fillRect(0,0,W,H);}
  if(B>.6&&sc!==K){c.fillStyle=`rgba(205,220,255,${(B-.6)*.4})`;c.fillRect(0,0,W,H);}
  return s;}
-const HITS=[lt(15,5)+.14,lt(15,6)+.14,lt(15,7)+.14,lt(27,-1)];{const a=lt(18),b=lt(19)-lt(18);for(let i=0;i<4;i++)HITS.push(a+b*(i+.5)/3.82);}
+const HITS=[lt(15,5)+.14,lt(15,6)+.14,lt(15,7)+.14,(le(27)+.06)];{const a=lt(18),b=lt(19)-lt(18);for(let i=0;i<4;i++)HITS.push(a+b*(i+.5)/3.82);}
 window.HITS=HITS;window.FLASH=FL;window.SHOTS=SH.map(s=>[s[0],s.t0]);
 // ---------- Roulette
 const NM=['BANSHEE','GOLEM','NACHTKRAPP','KRAMPUS','MOTHMAN','EL SILBÓN','WENDIGO','KAPPA'],MC=NM.map(()=>new OffscreenCanvas(600,900));NM.forEach((n,i)=>n=='EL SILBÓN'?silbon(MC[i].getContext('2d'),{t:1,whistle:1}):monster(MC[i].getContext('2d'),n,1));const big=new OffscreenCanvas(1200,1800),bk=big.getContext('2d');

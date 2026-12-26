@@ -72,7 +72,7 @@ for q in(0,.24,.62,.86,1.25,1.5):add(rev(np.pad(bark(),(0,2000)),.8,.25),w(21)+q
 add(whoosh(.8),w(22,2)-.1,.6)
 add(creakf(.9,240),w(23)-.1,.3,.4)
 for q,f in enumerate((392,494,587)):add(bell(f,1.8),w(24)+q*.12,.06)
-rl=max(1.5,w(27,-1)-w(26));add(riser(rl),w(26),.38);add(scream(2.6),w(27,-1)-.03,1.0);add(stinger(),w(27,-1)-.02,.5)
+rl=max(1.5,(le(27)+.06)-w(26));add(riser(rl),w(26),.38);add(scream(2.6),(le(27)+.06)-.03,1.0);add(stinger(),(le(27)+.06)-.02,.5)
 # Bett
 t=np.arange(N)/sr;story=(t>w(2)-.2)
 bed+=bp(rng.standard_normal(N),150,520)*(.5+.3*np.sin(t*.6)+.2*np.sin(t*1.7+1))*.05*story
@@ -89,7 +89,7 @@ while a<END-.3:
             k0=int((a+d)*sr);x=np.sin(2*np.pi*47*T(.17))*np.exp(-T(.17)*24)*q*min(1.5,g);x=x[:N-k0];hb[k0:k0+len(x)]+=x
     a+=float(np.interp(g,[.5,1,2.2],[1.0,.8,.5]))
 bed+=hb*.3
-sil=((t>le(13)-.1)&(t<w(14)-.1))|((t>w(27)-.05)&(t<w(27,-1)));bed*=1-.75*sil
+sil=((t>le(13)-.1)&(t<w(14)-.1))|((t>w(27)-.05)&(t<le(27)+.06));bed*=1-.75*sil
 vv=np.zeros(N);vv[:min(N,len(v))]=v[:N]
 env=lp(np.abs(vv),6);duck=1-.4*np.clip(env/.06,0,1)
 mix=np.stack([vv,vv],1)+(fx*.42+bed[:,None])*duck[:,None]
